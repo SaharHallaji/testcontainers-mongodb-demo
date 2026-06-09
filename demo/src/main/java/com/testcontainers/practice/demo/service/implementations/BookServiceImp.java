@@ -14,6 +14,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import com.testcontainers.practice.demo.model.BookModel;
 
+import java.util.List;
 
 
 @Slf4j
@@ -94,8 +95,29 @@ public class BookServiceImp implements BookService {
     }
 
 
+    @Override
+    public List<BookDto> getAll() {
 
+        log.info("Fetching all books from database");
 
+        try {
 
+            List<BookModel> books = repository.findAll();
 
+            log.info("Successfully fetched {} books", books.size());
+
+            return books.stream()
+                    .map(BookHelper::mapToDto)
+                    .toList();
+
+        } catch (DataAccessException ex) {
+
+            log.error("Database error occurred while fetching all books", ex);
+
+            throw new DatabaseOperationException(
+                    Messages.FETCH_FAILED,
+                    ex
+            );
+        }
+    }
 }

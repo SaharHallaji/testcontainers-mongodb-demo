@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -76,4 +77,16 @@ class DemoApplicationTests {
         assertEquals("Clean Code", result.getTitle());
     }
 
+
+    @Test
+    void shouldReturnAllBooks() {
+
+        bookService.create(new CreateBookDto("Clean Code", "Robert Martin", 45.00));
+        bookService.create(new CreateBookDto("DDD", "Eric Evans", 50.00));
+
+        List<BookDto> result = bookService.getAll();
+
+        assertNotNull(result);
+        assertEquals(2, result.size());
+    }
 }
