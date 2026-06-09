@@ -4,7 +4,7 @@ import com.testcontainers.practice.demo.dto.request.CreateBookDto;
 import com.testcontainers.practice.demo.dto.response.BookDto;
 import com.testcontainers.practice.demo.model.BookModel;
 import com.testcontainers.practice.demo.repository.BookRepository;
-import com.testcontainers.practice.demo.service.implementations.BookServiceImp;
+import com.testcontainers.practice.demo.service.interfaces.BookService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +24,7 @@ class DemoApplicationTests {
     private BookRepository repository;
 
     @Autowired
-    private BookServiceImp bookServiceImp;
+    private BookService bookService;
 
     @BeforeEach
     void cleanDatabase() {
@@ -41,7 +41,7 @@ class DemoApplicationTests {
                         45.00
                 );
 
-        BookDto result = bookServiceImp.create(request);
+        BookDto result = bookService.create(request);
 
         assertNotNull(result);
         assertNotNull(result.getId());
@@ -67,9 +67,9 @@ class DemoApplicationTests {
                 45.00
         );
 
-        BookDto created = bookServiceImp.create(request);
+        BookDto created = bookService.create(request);
 
-        BookDto result = bookServiceImp.getById(created.getId());
+        BookDto result = bookService.getById(created.getId());
 
         assertNotNull(result);
         assertEquals(created.getId(), result.getId());
