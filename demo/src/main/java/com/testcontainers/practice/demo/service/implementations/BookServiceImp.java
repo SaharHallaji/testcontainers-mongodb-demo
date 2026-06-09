@@ -1,11 +1,13 @@
-package com.testcontainers.practice.demo.service;
+package com.testcontainers.practice.demo.service.implementations;
 
 import com.testcontainers.practice.demo.dto.request.CreateBookDto;
 import com.testcontainers.practice.demo.dto.response.BookDto;
 import com.testcontainers.practice.demo.exception.DatabaseOperationException;
 import com.testcontainers.practice.demo.exception.Messages;
+import com.testcontainers.practice.demo.exception.ResourceNotFoundException;
 import com.testcontainers.practice.demo.helper.BookHelper;
 import com.testcontainers.practice.demo.repository.BookRepository;
+import com.testcontainers.practice.demo.service.interfaces.BookService;
 import org.springframework.stereotype.Service;
 import org.springframework.dao.DataAccessException;
 import lombok.AllArgsConstructor;
@@ -17,10 +19,11 @@ import com.testcontainers.practice.demo.model.BookModel;
 @Slf4j
 @Service
 @AllArgsConstructor
-public class BookService {
+public class BookServiceImp implements BookService {
 
     private final BookRepository repository;
 
+    @Override
     public BookDto create(CreateBookDto request) {
 
         log.info("Creating new bookModel with title={}", request.title());
@@ -55,6 +58,43 @@ public class BookService {
             );
         }
     }
+
+
+    @Override
+    public BookDto getById(String id) {
+
+        log.info("Fetching bookModel with id={}", id);
+
+        try {
+
+            BookModel bookModel = repository.findById(id)
+                    .orElseThrow(() ->
+                            new ResourceNotFoundException(
+                                    Messages.BOOK_NOT_FOUND
+                            )
+                    );
+
+            log.info("BookModel found successfully with id={}", id);
+
+            return BookHelper.mapToDto(bookModel);
+
+        } catch (DataAccessException ex) {
+
+            log.error(
+                    "Database error occurred while fetching bookModel with id={}",
+                    id,
+                    ex
+            );
+
+            throw new DatabaseOperationException(
+                    Messages.FETCH_FAILED,
+                    ex
+            );
+        }
+    }
+
+
+
 
 
 

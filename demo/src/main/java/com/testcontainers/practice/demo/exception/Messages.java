@@ -14,4 +14,8 @@ public class Messages {
 
     public static final String NEGATIVE_PRICE = "price must be greater than zero!";
 
+    public static final String FETCH_FAILED = "Failed to fetch book";
+
+    public static final String BOOK_NOT_FOUND = "Book not found";
+
 }
