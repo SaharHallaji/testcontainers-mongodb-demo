@@ -2,6 +2,7 @@ package com.testcontainers.practice.demo;
 
 import com.testcontainers.practice.demo.dto.request.BookInfoDto;
 import com.testcontainers.practice.demo.dto.response.BookDto;
+import com.testcontainers.practice.demo.exception.NotFoundException;
 import com.testcontainers.practice.demo.model.BookModel;
 import com.testcontainers.practice.demo.repository.BookRepository;
 import com.testcontainers.practice.demo.service.interfaces.BookService;
@@ -105,4 +106,36 @@ class DemoApplicationTests {
         assertEquals(55.00, updated.getPrice());
 
     }
+
+
+    @Test
+    void shouldDeleteBookByIdSuccessfully() {
+
+        BookInfoDto request = new BookInfoDto(
+                "Clean Code",
+                "Robert Martin",
+                45.00
+        );
+
+        BookDto created = bookService.create(request);
+
+        assertNotNull(created);
+        assertNotNull(created.getId());
+
+        bookService.deleteById(created.getId());
+
+        Optional<BookModel> deleted = repository.findById(created.getId());
+
+        assertTrue(deleted.isEmpty());
+    }
+
+
+    @Test
+    void shouldThrowExceptionWhenDeletingNonExistingBook() {
+
+        String fakeId = "non-existent-id";
+
+        assertThrows(NotFoundException.class, () -> bookService.deleteById(fakeId));
+    }
+
 }
