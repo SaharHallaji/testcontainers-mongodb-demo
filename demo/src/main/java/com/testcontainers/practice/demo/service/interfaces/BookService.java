@@ -12,4 +12,7 @@ public interface BookService {
     BookDto getById(String id);
 
     List<BookDto> getAll();
+
+    BookDto update(String id, BookInfoDto request);
+
 }

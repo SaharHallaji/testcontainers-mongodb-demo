@@ -18,4 +18,6 @@ public class Messages {
 
     public static final String BOOK_NOT_FOUND = "Book not found";
 
+    public static final String UPDATE_FAILED = "Failed to update book";
+
 }

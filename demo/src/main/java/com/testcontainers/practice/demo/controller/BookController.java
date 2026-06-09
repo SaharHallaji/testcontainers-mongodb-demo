@@ -51,4 +51,17 @@ public class BookController {
 
         return service.getAll();
     }
+
+
+    @PutMapping("/{bookId}")
+    @ResponseStatus(HttpStatus.OK)
+    public BookDto update(
+            @PathVariable String bookId,
+            @RequestBody BookInfoDto request
+    ) {
+
+        log.info("Received update book request for id={}", bookId);
+
+        return service.update(bookId, request);
+    }
 }

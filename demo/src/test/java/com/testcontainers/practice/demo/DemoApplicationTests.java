@@ -35,12 +35,11 @@ class DemoApplicationTests {
     @Test
     void shouldCreateBookSuccessfully() {
 
-        BookInfoDto request =
-                new BookInfoDto(
-                        "Clean Code",
-                        "Robert Martin",
-                        45.00
-                );
+        BookInfoDto request = new BookInfoDto(
+                "Clean Code",
+               "Robert Martin",
+               45.00
+        );
 
         BookDto result = bookService.create(request);
 
@@ -52,8 +51,7 @@ class DemoApplicationTests {
                 result.getTitle()
         );
 
-        Optional<BookModel> savedBook =
-                repository.findById(result.getId());
+        Optional<BookModel> savedBook = repository.findById(result.getId());
 
         assertTrue(savedBook.isPresent());
     }
@@ -88,5 +86,23 @@ class DemoApplicationTests {
 
         assertNotNull(result);
         assertEquals(2, result.size());
+    }
+
+
+    @Test
+    void shouldUpdateBookSuccessfully() {
+
+        BookDto created = bookService.create(new BookInfoDto("Clean Code", "Robert Martin", 45.00));
+
+        BookInfoDto updateRequest = new BookInfoDto("Clean Code Updated", "Robert C. Martin", 55.00);
+
+        BookDto updated = bookService.update(created.getId(), updateRequest);
+
+        assertNotNull(updated);
+        assertEquals(created.getId(), updated.getId());
+        assertEquals("Clean Code Updated", updated.getTitle());
+        assertEquals("Robert C. Martin", updated.getAuthor());
+        assertEquals(55.00, updated.getPrice());
+
     }
 }

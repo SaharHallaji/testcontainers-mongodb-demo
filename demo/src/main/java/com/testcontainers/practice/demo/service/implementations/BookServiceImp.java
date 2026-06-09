@@ -120,4 +120,37 @@ public class BookServiceImp implements BookService {
             );
         }
     }
+
+
+    @Override
+    public BookDto update(String id, BookInfoDto request) {
+
+        log.info("Updating bookModel with id={}", id);
+
+        try {
+
+            BookModel bookModel = repository.findById(id).orElseThrow(
+                    () -> new ResourceNotFoundException(Messages.BOOK_NOT_FOUND)
+            );
+
+            bookModel.setTitle(request.title());
+            bookModel.setAuthor(request.author());
+            bookModel.setPrice(request.price());
+
+            BookModel updated = repository.save(bookModel);
+
+            log.info("BookModel updated successfully with id={}", updated.getId());
+
+            return BookHelper.mapToDto(updated);
+
+        } catch (DataAccessException ex) {
+
+            log.error("Database error occurred while updating bookModel with id={}", id, ex);
+
+            throw new DatabaseOperationException(
+                    Messages.UPDATE_FAILED,
+                    ex
+            );
+        }
+    }
 }
