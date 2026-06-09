@@ -1,6 +1,6 @@
 package com.testcontainers.practice.demo.service.implementations;
 
-import com.testcontainers.practice.demo.dto.request.CreateBookDto;
+import com.testcontainers.practice.demo.dto.request.BookInfoDto;
 import com.testcontainers.practice.demo.dto.response.BookDto;
 import com.testcontainers.practice.demo.exception.DatabaseOperationException;
 import com.testcontainers.practice.demo.exception.Messages;
@@ -25,7 +25,7 @@ public class BookServiceImp implements BookService {
     private final BookRepository repository;
 
     @Override
-    public BookDto create(CreateBookDto request) {
+    public BookDto create(BookInfoDto request) {
 
         log.info("Creating new bookModel with title={}", request.title());
 

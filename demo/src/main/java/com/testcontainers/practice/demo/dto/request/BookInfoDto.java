@@ -5,7 +5,7 @@ import com.testcontainers.practice.demo.exception.Messages;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
-public record CreateBookDto(
+public record BookInfoDto(
 
         @NotNull(message = Messages.EMPTY_TITLE)
         String title,

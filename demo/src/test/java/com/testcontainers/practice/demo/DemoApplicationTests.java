@@ -1,6 +1,6 @@
 package com.testcontainers.practice.demo;
 
-import com.testcontainers.practice.demo.dto.request.CreateBookDto;
+import com.testcontainers.practice.demo.dto.request.BookInfoDto;
 import com.testcontainers.practice.demo.dto.response.BookDto;
 import com.testcontainers.practice.demo.model.BookModel;
 import com.testcontainers.practice.demo.repository.BookRepository;
@@ -35,8 +35,8 @@ class DemoApplicationTests {
     @Test
     void shouldCreateBookSuccessfully() {
 
-        CreateBookDto request =
-                new CreateBookDto(
+        BookInfoDto request =
+                new BookInfoDto(
                         "Clean Code",
                         "Robert Martin",
                         45.00
@@ -62,7 +62,7 @@ class DemoApplicationTests {
     @Test
     void shouldGetBookByIdSuccessfully() {
 
-        CreateBookDto request = new CreateBookDto(
+        BookInfoDto request = new BookInfoDto(
                 "Clean Code",
                 "Robert Martin",
                 45.00
@@ -81,8 +81,8 @@ class DemoApplicationTests {
     @Test
     void shouldReturnAllBooks() {
 
-        bookService.create(new CreateBookDto("Clean Code", "Robert Martin", 45.00));
-        bookService.create(new CreateBookDto("DDD", "Eric Evans", 50.00));
+        bookService.create(new BookInfoDto("Clean Code", "Robert Martin", 45.00));
+        bookService.create(new BookInfoDto("DDD", "Eric Evans", 50.00));
 
         List<BookDto> result = bookService.getAll();
 

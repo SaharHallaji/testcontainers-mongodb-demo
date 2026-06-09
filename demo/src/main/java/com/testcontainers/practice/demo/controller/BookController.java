@@ -1,6 +1,6 @@
 package com.testcontainers.practice.demo.controller;
 
-import com.testcontainers.practice.demo.dto.request.CreateBookDto;
+import com.testcontainers.practice.demo.dto.request.BookInfoDto;
 import com.testcontainers.practice.demo.dto.response.BookDto;
 import com.testcontainers.practice.demo.service.interfaces.BookService;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +21,7 @@ public class BookController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public BookDto create(
-            @RequestBody CreateBookDto request
+            @RequestBody BookInfoDto request
     ) {
 
         log.info(
