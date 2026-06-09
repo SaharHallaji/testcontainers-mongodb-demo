@@ -20,4 +20,6 @@ public class Messages {
 
     public static final String UPDATE_FAILED = "Failed to update book";
 
+    public static final String DELETE_FAILED = "Failed to delete book";
+
 }

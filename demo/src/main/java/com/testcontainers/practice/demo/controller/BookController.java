@@ -24,10 +24,7 @@ public class BookController {
             @RequestBody BookInfoDto request
     ) {
 
-        log.info(
-                "Received create book request with title={}",
-                request.title()
-        );
+        log.info("Received create book request with title={}", request.title());
 
         return service.create(request);
     }
@@ -63,5 +60,15 @@ public class BookController {
         log.info("Received update book request for id={}", bookId);
 
         return service.update(bookId, request);
+    }
+
+
+    @DeleteMapping("/{bookId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteById(@PathVariable String bookId) {
+
+        log.info("Received delete book request with id={}", bookId);
+
+        service.deleteById(bookId);
     }
 }

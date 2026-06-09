@@ -4,6 +4,7 @@ import com.testcontainers.practice.demo.dto.request.BookInfoDto;
 import com.testcontainers.practice.demo.dto.response.BookDto;
 import com.testcontainers.practice.demo.exception.DatabaseOperationException;
 import com.testcontainers.practice.demo.exception.Messages;
+import com.testcontainers.practice.demo.exception.NotFoundException;
 import com.testcontainers.practice.demo.exception.ResourceNotFoundException;
 import com.testcontainers.practice.demo.helper.BookHelper;
 import com.testcontainers.practice.demo.repository.BookRepository;
@@ -153,4 +154,25 @@ public class BookServiceImp implements BookService {
             );
         }
     }
+
+
+    @Override
+    public void deleteById(String bookId) {
+
+        log.info("Deleting book with id={}", bookId);
+
+        try {
+
+            if (!repository.existsById(bookId)) {
+                throw new NotFoundException(Messages.BOOK_NOT_FOUND);
+            }
+
+            repository.deleteById(bookId);
+
+        } catch (DataAccessException ex) {
+
+            throw new DatabaseOperationException(Messages.DELETE_FAILED, ex);
+        }
+    }
+
 }

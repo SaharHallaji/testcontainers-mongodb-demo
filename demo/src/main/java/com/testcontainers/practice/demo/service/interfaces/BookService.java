@@ -15,4 +15,5 @@ public interface BookService {
 
     BookDto update(String id, BookInfoDto request);
 
+    void deleteById(String bookId);
 }
